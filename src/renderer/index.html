@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' http: https: data: codamp-media:; media-src 'self' http: https: codamp-media: blob:; connect-src 'self' http: https: codamp-media:;"
+    />
+    <title>CodAmp</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app-shell">
+      <div id="toast" class="toast hidden" role="status"></div>
+      <div id="webamp-host"></div>
+      <dialog id="prefs-dialog">
+        <form id="prefs-form" method="dialog">
+          <h2>Preferences</h2>
+          <label>
+            Coda server URL
+            <input name="baseUrl" type="url" required placeholder="http://192.168.1.128:8765" />
+          </label>
+          <label>
+            Profile
+            <select name="profile" id="profile-select"></select>
+          </label>
+          <label>
+            HTTP Basic user (optional)
+            <input name="basicAuthUser" type="text" autocomplete="username" />
+          </label>
+          <label>
+            HTTP Basic password (optional)
+            <input name="basicAuthPassword" type="password" autocomplete="current-password" />
+          </label>
+          <label class="checkbox">
+            <input name="skipDisliked" type="checkbox" />
+            Skip disliked tracks on next
+          </label>
+          <p id="prefs-status" class="status"></p>
+          <div class="actions">
+            <button type="button" id="prefs-test">Test connection</button>
+            <button type="submit" value="save">Save</button>
+            <button type="button" id="prefs-cancel">Cancel</button>
+          </div>
+        </form>
+      </dialog>
+      <dialog id="library-dialog">
+        <div class="library-header">
+          <h2>Media Library</h2>
+          <input id="library-search" type="search" placeholder="Search artists…" />
+          <button type="button" id="library-close">Close</button>
+        </div>
+        <div class="library-panes">
+          <ul id="library-artists" class="library-list"></ul>
+          <ul id="library-albums" class="library-list"></ul>
+          <ul id="library-tracks" class="library-list"></ul>
+        </div>
+        <p class="library-hint">Double-click a track to enqueue. Playlist syncs to Coda.</p>
+      </dialog>
+    </div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

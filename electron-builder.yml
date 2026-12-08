@@ -1,0 +1,12 @@
+appId: app.codamp.player
+productName: CodAmp
+directories:
+  output: release
+files:
+  - dist/**/*
+  - package.json
+mac:
+  category: public.app-category.music
+  target:
+    - dmg
+    - dir
