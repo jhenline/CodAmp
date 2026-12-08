@@ -33,6 +33,9 @@ declare global {
         get(): Promise<AppSettings>;
         set(partial: Partial<AppSettings>): Promise<AppSettings>;
       };
+      shell: {
+        setContentSize(size: { width: number; height: number }): Promise<void>;
+      };
       onToast(cb: (message: string) => void): () => void;
       onOpenPreferences(cb: () => void): () => void;
       onOpenLibrary(cb: () => void): () => void;

@@ -1,7 +1,7 @@
-import { app, BrowserWindow, Menu, protocol } from "electron";
+import { app, BrowserWindow, Menu, nativeImage, protocol } from "electron";
 import path from "node:path";
 import { CodaClient } from "../coda/client";
-import { registerIpc } from "./ipc";
+import { registerIpc, registerShellIpc } from "./ipc";
 import { registerMediaProtocol } from "./mediaProtocol";
 import { loadSettings, saveSettings } from "./settingsStore";
 import type { AppSettings } from "../shared/types";
@@ -21,11 +21,17 @@ protocol.registerSchemesAsPrivileged([
 
 let settings: AppSettings = loadSettings();
 let client = new CodaClient(settings);
+let mainWindow: BrowserWindow | null = null;
 
 function createWindow(): BrowserWindow {
   const win = new BrowserWindow({
-    width: 900,
-    height: 700,
+    width: 320,
+    height: 520,
+    show: false,
+    frame: false,
+    transparent: true,
+    backgroundColor: "#00000000",
+    hasShadow: true,
     title: "CodAmp",
     webPreferences: {
       preload: path.join(__dirname, "preload.js"), // compiled beside main.ts
@@ -42,6 +48,7 @@ function createWindow(): BrowserWindow {
     win.webContents.openDevTools({ mode: "detach" });
   }
 
+  mainWindow = win;
   return win;
 }
 
@@ -85,7 +92,14 @@ function buildMenu(): void {
 }
 
 app.whenReady().then(() => {
+  if (process.platform === "darwin" && !app.isPackaged) {
+    const iconPath = path.join(__dirname, "../../../build/icon.png");
+    const icon = nativeImage.createFromPath(iconPath);
+    if (!icon.isEmpty()) app.dock?.setIcon(icon);
+  }
+
   registerMediaProtocol(() => settings);
+  registerShellIpc(() => mainWindow);
   registerIpc(
     () => client,
     () => settings,

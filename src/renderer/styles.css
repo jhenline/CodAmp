@@ -2,22 +2,23 @@ html,
 body {
   margin: 0;
   height: 100%;
-  background: #1a1a2e;
+  background: transparent;
   color: #eee;
   font-family: system-ui, sans-serif;
+  overflow: visible;
 }
 
 #app-shell {
   position: relative;
-  min-height: 100%;
+  width: 100%;
+  height: 100%;
 }
 
 #webamp-host {
   position: relative;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
 
 .toast {

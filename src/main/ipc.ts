@@ -3,6 +3,18 @@ import { CodaClient } from "../coda/client";
 import type { AppSettings } from "../shared/types";
 import { loadSettings, saveSettings } from "./settingsStore";
 
+export function registerShellIpc(getWindow: () => BrowserWindow | null): void {
+  ipcMain.handle("shell:setContentSize", (_e, size: { width: number; height: number }) => {
+    const win = getWindow();
+    if (!win) return;
+    const width = Math.round(size.width);
+    const height = Math.round(size.height);
+    if (width < 160 || height < 100) return;
+    win.setContentSize(width, height);
+    if (!win.isVisible()) win.show();
+  });
+}
+
 export function registerIpc(
   getClient: () => CodaClient,
   getSettings: () => AppSettings,

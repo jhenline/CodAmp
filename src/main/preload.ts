@@ -33,6 +33,10 @@ export interface SettingsBridge {
   set(partial: Partial<AppSettings>): Promise<AppSettings>;
 }
 
+export interface ShellBridge {
+  setContentSize(size: { width: number; height: number }): Promise<void>;
+}
+
 contextBridge.exposeInMainWorld("codamp", {
   coda: {
     testConnection: () => ipcRenderer.invoke("coda:testConnection"),
@@ -62,6 +66,10 @@ contextBridge.exposeInMainWorld("codamp", {
     get: () => ipcRenderer.invoke("settings:get"),
     set: (partial: Partial<AppSettings>) => ipcRenderer.invoke("settings:set", partial),
   } satisfies SettingsBridge,
+  shell: {
+    setContentSize: (size: { width: number; height: number }) =>
+      ipcRenderer.invoke("shell:setContentSize", size),
+  } satisfies ShellBridge,
   onToast: (cb: (message: string) => void) => {
     const listener = (_: Electron.IpcRendererEvent, message: string) => cb(message);
     ipcRenderer.on("ui:toast", listener);

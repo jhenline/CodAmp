@@ -11,6 +11,7 @@ import { QueueMirror } from "../webamp/queueMirror";
 import { attachPlayLogger } from "../webamp/playLogger";
 import { initLibrary } from "./library";
 import { initPreferences } from "./preferences";
+import { attachShellLayoutSync } from "./shellLayout";
 
 let webamp: Webamp | null = null;
 let queueState: QueueSyncState = { items: [], index: 0, revision: 0 };
@@ -20,6 +21,7 @@ let currentTrackIndex = 0;
 let currentDurationSecs: number | null = null;
 let queueMirror: QueueMirror | null = null;
 let playLoggerDetach: (() => void) | null = null;
+let shellLayoutDetach: (() => void) | null = null;
 
 const mediaUrlFor = (id: number) => window.codamp.coda.proxyMediaUrl(id);
 
@@ -64,7 +66,9 @@ async function mountWebamp(): Promise<void> {
     enableHotkeys: true,
   });
 
+  shellLayoutDetach?.();
   await webamp.renderInto(host);
+  shellLayoutDetach = attachShellLayoutSync(webamp, host);
 
   if (tracks.length > 0 && queueState.index > 0 && queueState.index < tracks.length) {
     webamp.setCurrentTrack(queueState.index);
@@ -171,6 +175,8 @@ async function enqueueSongs(songs: Song[]): Promise<void> {
 async function reloadAfterSettings(next: AppSettings): Promise<void> {
   settings = next;
   if (webamp) {
+    shellLayoutDetach?.();
+    shellLayoutDetach = null;
     webamp.dispose();
     webamp = null;
   }
